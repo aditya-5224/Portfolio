@@ -629,59 +629,6 @@ export default function Education({ education }) {
           </motion.div>
         </motion.div>
 
-        {/* ── Fun stat strip ── */}
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {[
-            { label: 'Semesters', value: 8, suffix: ' total', icon: '📚' },
-            { label: 'Focus Areas', value: 4, suffix: '+', icon: '🎯' },
-            { label: 'Projects', value: 3, suffix: '+', icon: '💻' },
-            { label: 'Grade', value: 'A', suffix: '', icon: '⭐', isText: true },
-          ].map((stat, i) => (
-            <motion.div
-              key={i}
-              className="rounded-2xl p-4 text-center relative overflow-hidden group"
-              style={{
-                background: 'rgba(255,255,255,0.85)',
-                border: '1px solid rgba(255,82,82,0.1)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
-                backdropFilter: 'blur(8px)',
-              }}
-              whileHover={{
-                scale: 1.05,
-                boxShadow: '0 12px 32px rgba(255,82,82,0.15)',
-                borderColor: 'rgba(255,82,82,0.3)',
-                y: -4,
-              }}
-              transition={{ duration: 0.25 }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              {/* Hover bg sweep */}
-              <motion.div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ background: 'radial-gradient(circle at center, rgba(255,82,82,0.06) 0%, transparent 70%)' }}
-              />
-              <motion.div
-                className="text-2xl mb-1"
-                animate={{ rotate: [0, 10, -5, 10, 0] }}
-                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
-              >
-                {stat.icon}
-              </motion.div>
-              <div className="text-2xl font-extrabold" style={{ color: RED }}>
-                {stat.isText ? stat.value : <CountUp from={0} to={stat.value} duration={1.2} />}{stat.suffix}
-              </div>
-              <div className="text-xs text-gray-500 font-medium mt-0.5">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
 
       </div>
     </section>
